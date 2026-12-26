@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "Krikbuzz Live API",
+    "description": "Core REST requests for local Krikbuzz Live assignment testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "matchId", "value": "demo" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+    { "name": "Signup", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Demo User\",\"email\":\"demo@example.com\",\"password\":\"StrongPass123\"}" }, "url": "{{baseUrl}}/api/auth/signup" } },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"demo@example.com\",\"password\":\"StrongPass123\"}" }, "url": "{{baseUrl}}/api/auth/login" } },
+    { "name": "Scoreboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/matches/{{matchId}}/scoreboard" } },
+    { "name": "Ball feed", "request": { "method": "GET", "url": "{{baseUrl}}/api/matches/{{matchId}}/balls?since=0" } },
+    { "name": "Submit prediction", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\"matchId\":\"demo\",\"predictedOutcome\":\"India\"}" }, "url": "{{baseUrl}}/api/predictions" } },
+    { "name": "Leaderboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/leaderboard/{{matchId}}" } },
+    { "name": "Chat history", "request": { "method": "GET", "url": "{{baseUrl}}/api/chat/{{matchId}}" } },
+    { "name": "Send chat", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\"matchId\":\"demo\",\"message\":\"Come on India!\"}" }, "url": "{{baseUrl}}/api/chat" } },
+    { "name": "Ask match", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"matchId\":\"demo\",\"question\":\"How many wickets are in the latest feed?\"}" }, "url": "{{baseUrl}}/api/ask" } }
+  ]
+}
